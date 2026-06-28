@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Image&nbsp;Converter</h1>
+      <p class="sub">Convert images to PNG, JPEG, or WEBP — right in your browser. Nothing is uploaded.</p>
+    </header>
+
+    <section id="dropzone" class="dropzone" tabindex="0" aria-label="Drop images here or click to browse">
+      <div class="dz-inner">
+        <div class="dz-icon">⬇</div>
+        <p class="dz-title">Drag &amp; drop images here</p>
+        <p class="dz-or">or <span class="link">click to browse</span></p>
+        <p class="dz-hint">Any image (JPG, PNG, WEBP, BMP, GIF) in — PNG, JPEG, or WEBP out</p>
+      </div>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden />
+    </section>
+
+    <div class="controls">
+      <div class="fmt-group" role="group" aria-label="Output format">
+        <span class="ctl-label">Convert to</span>
+        <button class="fmt-btn" data-fmt="png">PNG</button>
+        <button class="fmt-btn" data-fmt="jpeg">JPEG</button>
+        <button class="fmt-btn" data-fmt="webp">WEBP</button>
+      </div>
+      <div id="qualityWrap" class="quality" hidden>
+        <label for="quality">Quality <span id="qualityVal">0.92</span></label>
+        <input id="quality" type="range" min="0.5" max="1" step="0.01" value="0.92" />
+      </div>
+    </div>
+
+    <p id="note" class="note" hidden>
+      Note: JPEG has no transparency — transparent areas are filled with white. PNG and WEBP keep transparency.
+    </p>
+
+    <div id="toolbar" class="toolbar" hidden>
+      <button id="downloadAll" class="btn primary">Download all (.zip)</button>
+      <button id="clearAll" class="btn ghost">Clear</button>
+    </div>
+
+    <ul id="list" class="list"></ul>
+  </main>
+
+  <footer class="foot">100% client-side · no accounts · no server calls</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
